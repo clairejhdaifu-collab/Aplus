@@ -1,6 +1,6 @@
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>우리집 생활비</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<title>Family Living Expenses</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 /* Layout: one ledger column. This month's number first, then the entry sheet, then the two charts (monthly, quarterly). */
 :root {
@@ -18,8 +18,8 @@
   --over-wash: #fdeeee;
   --good-ink: #006c10;
   --on-accent: #ffffff;
-  --font-body: "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-num: "Space Grotesk", "Noto Sans KR", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-num: "Space Grotesk", "Inter", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -145,80 +145,80 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
 <div class="wrap">
   <header class="top">
     <div>
-      <h1>우리집 생활비</h1>
-      <p>한 달 예산 <span class="num">$3,000</span> · 분기 예산 <span class="num">$9,000</span></p>
+      <h1>Family Living Expenses</h1>
+      <p>Monthly budget <span class="num">$3,000</span> · Quarterly budget <span class="num">$9,000</span></p>
     </div>
-    <div class="yearnav" aria-label="연도 선택">
-      <button class="iconbtn" id="yearPrev" type="button" aria-label="이전 연도">‹</button>
+    <div class="yearnav" aria-label="Choose year">
+      <button class="iconbtn" id="yearPrev" type="button" aria-label="Previous year">‹</button>
       <span class="yr num" id="yearLabel">2026</span>
-      <button class="iconbtn" id="yearNext" type="button" aria-label="다음 연도">›</button>
+      <button class="iconbtn" id="yearNext" type="button" aria-label="Next year">›</button>
     </div>
   </header>
 
   <section class="panel" aria-live="polite">
     <div class="sum">
       <div>
-        <div class="label" id="sumLabel">이번 달 지출</div>
+        <div class="label" id="sumLabel">Spent this month</div>
         <div class="big num" id="sumSpent">$0</div>
-        <div class="of">예산 <span class="num">$3,000</span> 중 <span class="num" id="sumPct">0%</span> 사용</div>
-        <span class="pill" id="sumPill">남은 금액 $3,000</span>
+        <div class="of"><span class="num" id="sumPct">0%</span> of the <span class="num">$3,000</span> budget used</div>
+        <span class="pill" id="sumPill">$3,000 left</span>
         <div class="meter" id="meter"><i></i></div>
       </div>
       <div class="side">
-        <div><span class="label">올해 누적</span><b class="num" id="ytd">$0</b></div>
-        <div><span class="label">월평균 (기록한 달)</span><b class="num" id="avg">$0</b></div>
+        <div><span class="label">Year to date</span><b class="num" id="ytd">$0</b></div>
+        <div><span class="label">Monthly average (months logged)</span><b class="num" id="avg">$0</b></div>
       </div>
     </div>
   </section>
 
   <section class="panel">
-    <h2>지출 기록</h2>
-    <p class="sub">달을 고르고, 쓴 돈을 한 줄씩 적어 넣으세요.</p>
-    <div class="months" id="months" role="group" aria-label="월 선택"></div>
+    <h2>Expense log</h2>
+    <p class="sub">Pick a month and add what you spent, one line at a time.</p>
+    <div class="months" id="months" role="group" aria-label="Choose month"></div>
 
     <form class="add" id="addForm" autocomplete="off">
-      <label>날짜<input type="date" id="fDate" required></label>
-      <label>분류
+      <label>Date<input type="date" id="fDate" required></label>
+      <label>Category
         <select id="fCat">
-          <option>장보기·식비</option>
-          <option>외식</option>
-          <option>주유·차량</option>
-          <option>교육·테니스</option>
-          <option>생활용품</option>
-          <option>의료·건강</option>
-          <option>공과금·통신</option>
-          <option>기타</option>
+          <option>Groceries</option>
+          <option>Dining out</option>
+          <option>Gas &amp; car</option>
+          <option>Education &amp; tennis</option>
+          <option>Household</option>
+          <option>Health</option>
+          <option>Utilities &amp; phone</option>
+          <option>Other</option>
         </select>
       </label>
-      <label class="wide">메모<input type="text" id="fNote" maxlength="80" placeholder="예: 코스트코"></label>
-      <label>금액 ($)<input type="number" id="fAmt" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" required></label>
-      <button class="primary" id="fSubmit" type="submit">추가</button>
+      <label class="wide">Note<input type="text" id="fNote" maxlength="80" placeholder="e.g. Costco"></label>
+      <label>Amount ($)<input type="number" id="fAmt" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" required></label>
+      <button class="primary" id="fSubmit" type="submit">Add</button>
     </form>
     <p class="msg" id="msg"></p>
 
     <div class="tablebox">
       <table>
-        <thead><tr><th>날짜</th><th>분류</th><th class="hide-sm">메모</th><th class="amt">금액</th><th></th></tr></thead>
+        <thead><tr><th>Date</th><th>Category</th><th class="hide-sm">Note</th><th class="amt">Amount</th><th></th></tr></thead>
         <tbody id="rows"></tbody>
-        <tfoot id="foot" hidden><tr><td colspan="2" id="footLabel">합계</td><td class="hide-sm"></td><td class="amt num" id="footSum"></td><td></td></tr></tfoot>
+        <tfoot id="foot" hidden><tr><td colspan="2" id="footLabel">Total</td><td class="hide-sm"></td><td class="amt num" id="footSum"></td><td></td></tr></tfoot>
       </table>
     </div>
   </section>
 
   <section class="panel">
-    <h2>월별 지출</h2>
-    <p class="sub" id="mSub">막대를 누르면 그 달의 기록으로 이동합니다.</p>
+    <h2>Monthly spending</h2>
+    <p class="sub" id="mSub">Select a bar to open that month's log.</p>
     <div class="legend">
-      <span><i class="sw"></i>예산 이내</span>
-      <span><i class="sw over"></i>▲ 예산 초과</span>
-      <span><i class="sw dash"></i>월 예산 $3,000</span>
+      <span><i class="sw"></i>Within budget</span>
+      <span><i class="sw over"></i>▲ Over budget</span>
+      <span><i class="sw dash"></i>Monthly budget $3,000</span>
     </div>
     <div class="chart" id="chartM"></div>
     <details>
-      <summary>표로 보기</summary>
+      <summary>View as table</summary>
       <div class="tablebox">
         <table>
-          <thead><tr><th>월</th><th class="amt">지출</th><th class="amt">예산 대비</th></tr></thead>
+          <thead><tr><th>Month</th><th class="amt">Spent</th><th class="amt">vs. budget</th></tr></thead>
           <tbody id="mTable"></tbody>
         </table>
       </div>
@@ -226,19 +226,19 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
   </section>
 
   <section class="panel">
-    <h2>분기별 지출</h2>
-    <p class="sub">석 달씩 묶은 합계입니다.</p>
+    <h2>Quarterly spending</h2>
+    <p class="sub">Totals for each three-month quarter.</p>
     <div class="legend">
-      <span><i class="sw"></i>예산 이내</span>
-      <span><i class="sw over"></i>▲ 예산 초과</span>
-      <span><i class="sw dash"></i>분기 예산 $9,000</span>
+      <span><i class="sw"></i>Within budget</span>
+      <span><i class="sw over"></i>▲ Over budget</span>
+      <span><i class="sw dash"></i>Quarterly budget $9,000</span>
     </div>
     <div class="chart" id="chartQ"></div>
     <details>
-      <summary>표로 보기</summary>
+      <summary>View as table</summary>
       <div class="tablebox">
         <table>
-          <thead><tr><th>분기</th><th class="amt">지출</th><th class="amt">예산 대비</th></tr></thead>
+          <thead><tr><th>Quarter</th><th class="amt">Spent</th><th class="amt">vs. budget</th></tr></thead>
           <tbody id="qTable"></tbody>
         </table>
       </div>
@@ -249,6 +249,7 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
 <script>
 (function () {
   var BUDGET = 3000;
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var LS_KEY = "living-expenses-v1";
   var $ = function (id) { return document.getElementById(id); };
   var now = new Date();
@@ -274,7 +275,7 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
   }
   function diffText(v, budget) {
     var d = Math.round((budget - v) * 100) / 100;
-    return d >= 0 ? usd.format(d) + " 남음" : "▲ " + usd.format(-d) + " 초과";
+    return d >= 0 ? usd.format(d) + " left" : "▲ " + usd.format(-d) + " over";
   }
 
   /* ---------- render ---------- */
@@ -283,13 +284,13 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
     var spent = totals[state.month];
     $("yearLabel").textContent = state.year;
     var isNow = state.year === now.getFullYear() && state.month === now.getMonth();
-    $("sumLabel").textContent = (isNow ? "이번 달" : state.year + "년 " + (state.month + 1) + "월") + " 지출";
+    $("sumLabel").textContent = "Spent " + (isNow ? "this month" : "in " + MON[state.month] + " " + state.year);
     $("sumSpent").textContent = usd.format(spent);
     $("sumPct").textContent = Math.round(spent / BUDGET * 100) + "%";
     var over = spent > BUDGET;
     var pill = $("sumPill");
     pill.className = "pill" + (over ? " over" : "");
-    pill.textContent = over ? "▲ 예산 초과 " + usd.format(spent - BUDGET) : "남은 금액 " + usd.format(BUDGET - spent);
+    pill.textContent = over ? "▲ " + usd.format(spent - BUDGET) + " over budget" : usd.format(BUDGET - spent) + " left";
     $("meter").className = "meter" + (over ? " over" : "");
     $("meter").firstElementChild.style.width = Math.min(100, spent / BUDGET * 100) + "%";
     var ytd = totals.reduce(function (a, b) { return a + b; }, 0);
@@ -300,7 +301,7 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
     // month chips
     var mb = $("months"); mb.textContent = "";
     totals.forEach(function (v, i) {
-      var b = el("button", v > 0 ? "has" : "", (i + 1) + "월");
+      var b = el("button", v > 0 ? "has" : "", MON[i]);
       b.type = "button"; b.setAttribute("aria-pressed", i === state.month ? "true" : "false");
       b.addEventListener("click", function () { pickMonth(i); });
       mb.appendChild(b);
@@ -316,43 +317,43 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
     if (!list.length) {
       var tr = el("tr"), td = el("td", "empty");
       td.colSpan = 5;
-      td.textContent = !state.loaded ? "불러오는 중…" : (state.month + 1) + "월 기록이 아직 없습니다. 위 칸에 날짜와 금액을 적고 ‘추가’를 누르세요.";
+      td.textContent = !state.loaded ? "Loading…" : "Nothing logged for " + MON[state.month] + " yet. Enter a date and amount above, then select Add.";
       tr.appendChild(td); rows.appendChild(tr);
     }
     list.forEach(function (e) {
       var tr = el("tr");
       tr.appendChild(el("td", "date num", String(e.date).slice(5).replace("-", "/")));
-      var c = el("td", "", e.category || "기타");
+      var c = el("td", "", e.category || "Other");
       if (e.note) { var n = el("div", "", e.note); n.style.cssText = "color:var(--muted);font-size:12px"; n.className = "show-sm"; c.appendChild(n); }
       tr.appendChild(c);
       tr.appendChild(el("td", "hide-sm", e.note || ""));
       tr.appendChild(el("td", "amt num", usd.format(Number(e.amount) || 0)));
       var dtd = el("td", "amt");
       if (state.canWrite) {
-        var d = el("button", "del", "삭제"); d.type = "button";
+        var d = el("button", "del", "Delete"); d.type = "button";
         d.addEventListener("click", function () {
           if (!d.classList.contains("arm")) {
-            d.classList.add("arm"); d.textContent = "정말 삭제?";
-            setTimeout(function () { d.classList.remove("arm"); d.textContent = "삭제"; }, 3000);
+            d.classList.add("arm"); d.textContent = "Confirm delete";
+            setTimeout(function () { d.classList.remove("arm"); d.textContent = "Delete"; }, 3000);
             return;
           }
           d.disabled = true;
-          store.remove(e.id).catch(function () { setMsg("삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.", true); d.disabled = false; });
+          store.remove(e.id).catch(function () { setMsg("Couldn't delete that entry. Try again in a moment.", true); d.disabled = false; });
         });
         dtd.appendChild(d);
       }
       tr.appendChild(dtd); rows.appendChild(tr);
     });
     $("foot").hidden = !list.length;
-    $("footLabel").textContent = (state.month + 1) + "월 합계 (" + list.length + "건)";
+    $("footLabel").textContent = MON[state.month] + " total (" + list.length + (list.length === 1 ? " entry)" : " entries)");
     $("footSum").textContent = usd.format(spent);
 
     // charts + tables
     var quarters = [0, 1, 2, 3].map(function (q) { return Math.round((totals[q * 3] + totals[q * 3 + 1] + totals[q * 3 + 2]) * 100) / 100; });
-    drawChart($("chartM"), totals.map(function (v, i) { return { label: (i + 1) + "월", name: state.year + "년 " + (i + 1) + "월", value: v }; }), BUDGET, state.month, pickMonth);
-    drawChart($("chartQ"), quarters.map(function (v, i) { return { label: (i + 1) + "분기", name: state.year + "년 " + (i + 1) + "분기 (" + (i * 3 + 1) + "–" + (i * 3 + 3) + "월)", value: v }; }), BUDGET * 3, Math.floor(state.month / 3), null);
-    fillTable($("mTable"), totals.map(function (v, i) { return [(i + 1) + "월", v]; }), BUDGET);
-    fillTable($("qTable"), quarters.map(function (v, i) { return [(i + 1) + "분기", v]; }), BUDGET * 3);
+    drawChart($("chartM"), totals.map(function (v, i) { return { label: MON[i], name: MON[i] + " " + state.year, value: v }; }), BUDGET, state.month, pickMonth);
+    drawChart($("chartQ"), quarters.map(function (v, i) { return { label: "Q" + (i + 1), name: "Q" + (i + 1) + " " + state.year + " (" + MON[i * 3] + "–" + MON[i * 3 + 2] + ")", value: v }; }), BUDGET * 3, Math.floor(state.month / 3), null);
+    fillTable($("mTable"), totals.map(function (v, i) { return [MON[i], v]; }), BUDGET);
+    fillTable($("qTable"), quarters.map(function (v, i) { return ["Q" + (i + 1), v]; }), BUDGET * 3);
   }
   function fillTable(tb, rows, budget) {
     tb.textContent = "";
@@ -376,7 +377,7 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
     var max = step * Math.ceil(top / step);
     var y = function (v) { return m.t + ih - (v / max) * ih; };
     box.textContent = "";
-    var s = svg("svg", { viewBox: "0 0 " + W + " " + H, height: H, role: "img", "aria-label": "막대 차트. 자세한 값은 아래 ‘표로 보기’에 있습니다." });
+    var s = svg("svg", { viewBox: "0 0 " + W + " " + H, height: H, role: "img", "aria-label": "Bar chart. Exact values are in View as table below." });
     for (var v = 0; v <= max + 1e-6; v += step) {
       s.appendChild(svg("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), "class": v === 0 ? "base" : "grid" }));
       var t = svg("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }); t.textContent = compact(v); s.appendChild(t);
@@ -399,12 +400,12 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
         }
       }
       var xt = svg("text", { x: cx, y: H - 10, "text-anchor": "middle", "class": "x" + (i === selIdx ? " sel" : "") });
-      xt.textContent = band < 30 ? d.label.replace("월", "") : d.label; s.appendChild(xt);
+      xt.textContent = band < 30 ? d.label.charAt(0) : d.label; s.appendChild(xt);
       var show = function () {
         tip.textContent = "";
         tip.appendChild(el("div", "", d.name));
         tip.appendChild(el("b", "", usd.format(d.value)));
-        tip.appendChild(el("div", "", d.value > 0 ? diffText(d.value, budget) : "기록 없음"));
+        tip.appendChild(el("div", "", d.value > 0 ? diffText(d.value, budget) : "Nothing logged"));
         tip.hidden = false;
         var half = tip.offsetWidth / 2;
         tip.style.left = Math.min(W - half - 2, Math.max(half + 2, cx)) * (box.clientWidth / W) + "px";
@@ -438,12 +439,12 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
   $("addForm").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var date = $("fDate").value, amt = Math.round(parseFloat($("fAmt").value) * 100) / 100;
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { setMsg("날짜를 골라 주세요.", true); return; }
-    if (!(amt > 0)) { setMsg("금액을 0보다 큰 숫자로 적어 주세요.", true); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { setMsg("Choose a date.", true); return; }
+    if (!(amt > 0)) { setMsg("Enter an amount greater than 0.", true); return; }
     var entry = { date: date, category: $("fCat").value, note: $("fNote").value.trim().slice(0, 80), amount: amt, createdAt: Date.now() };
-    var btn = $("fSubmit"); btn.disabled = true; setMsg("저장 중…");
+    var btn = $("fSubmit"); btn.disabled = true; setMsg("Saving…");
     store.add(entry).then(function () {
-      setMsg(usd.format(amt) + " 추가했습니다.");
+      setMsg("Added " + usd.format(amt) + ".");
       $("fAmt").value = ""; $("fNote").value = "";
       var y = parseInt(date.slice(0, 4), 10), mo = parseInt(date.slice(5, 7), 10) - 1;
       if (y !== state.year) { state.month = mo; setYear(y); }
@@ -451,12 +452,12 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
       $("fAmt").focus();
     }).catch(function (e) {
       if (e && e.code === "invalid_argument") { state.canWrite = false; applyWrite(); }
-      setMsg(e && e.code === "quota_exceeded" ? "저장 공간이 가득 찼습니다. 오래된 기록을 지워 주세요." : "저장하지 못했습니다. 잠시 후 다시 시도해 주세요.", true);
+      setMsg(e && e.code === "quota_exceeded" ? "Storage is full. Delete some old entries first." : "Couldn't save that entry. Try again in a moment.", true);
     }).then(function () { btn.disabled = false; });
   });
   function applyWrite() {
     $("addForm").hidden = !state.canWrite;
-    if (!state.canWrite) setMsg("보기 전용입니다. 기록을 추가하려면 편집 권한이 필요합니다.");
+    if (!state.canWrite) setMsg("View only. You need Contributor access to add entries.");
     render();
   }
 
@@ -478,7 +479,7 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
       watch: function (year) {
         if (unsub) unsub();
         clearTimeout(loadTimer);
-        loadTimer = setTimeout(function () { if (!state.loaded) setMsg("아직 기록을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.", true); }, 10000);
+        loadTimer = setTimeout(function () { if (!state.loaded) setMsg("Still can't reach your saved entries. Check your connection.", true); }, 10000);
         unsub = col.where("date", ">=", year + "-01-01").where("date", "<=", year + "-12-31").limit(1000).onSnapshot(function (snap) {
           if (year !== state.year) return;
           state.entries = snap.docs.map(function (d) { var o = d.data() || {}; return { id: d.id, date: o.date, category: o.category, note: o.note, amount: o.amount, createdAt: o.createdAt }; });
@@ -489,7 +490,7 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
           render();
         }, function () {
           clearTimeout(loadTimer); state.loaded = true; render();
-          setMsg("기록을 불러올 수 없습니다. 페이지를 다시 열어 주세요.", true);
+          setMsg("Couldn't load your entries. Close and reopen the page.", true);
         });
       },
       add: function (e) { return col.add(e); },
@@ -511,7 +512,7 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
       }).catch(function () {});
     } else {
       store = localStore();
-      setMsg("지금은 이 기기(브라우저)에만 저장됩니다.");
+      setMsg("Entries are saved on this device only for now.");
     }
     store.watch(state.year);
   });
