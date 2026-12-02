@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-01T01:06:53+00:00",
+  "generated_at": "2026-12-02T01:06:32+00:00",
   "weight_per_symbol": 0.5,
   "symbols": {
     "BTC-USD": {
       "strategy": "vol_target_hold",
       "target_exposure": 0.0,
       "previous_exposure": 0.0,
-      "bar_time": "2026-11-30 00:00:00+00:00",
-      "close": 59539.5
+      "bar_time": "2026-12-01 00:00:00+00:00",
+      "close": 59626.54
     },
     "ETH-USD": {
       "strategy": "donchian_breakout",
       "target_exposure": 0.0,
       "previous_exposure": 0.0,
-      "bar_time": "2026-11-30 00:00:00+00:00",
-      "close": 1663.5
+      "bar_time": "2026-12-01 00:00:00+00:00",
+      "close": 1661.6
     }
   }
 }
