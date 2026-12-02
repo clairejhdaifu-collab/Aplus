@@ -85,6 +85,7 @@ td { padding: 9px 8px; border-bottom: 1px solid var(--grid); vertical-align: mid
 td.amt, th.amt { text-align: right; white-space: nowrap; }
 td.date { white-space: nowrap; color: var(--muted); }
 tfoot td { font-weight: 700; border-bottom: 0; border-top: 1px solid var(--line); }
+select.inline { height: 32px; padding: 0 8px; margin-left: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font-size: 14px; }
 .sheet td { padding: 6px 8px; }
 .sheet label { font-weight: 500; }
 .sheet input { height: 38px; width: 150px; max-width: 100%; text-align: right; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font-size: 15px; }
@@ -199,6 +200,26 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
       </div>
     </details>
   </section>
+  <section class="panel">
+    <h2>Three-month spending</h2>
+    <p class="sub"><label for="startSel">Each bar adds up three months, starting from</label>
+      <select id="startSel" class="inline"></select></p>
+    <div class="legend">
+      <span><i class="sw"></i>Within budget</span>
+      <span><i class="sw over"></i>▲ Over budget</span>
+      <span><i class="sw dash"></i>Three-month budget $9,000</span>
+    </div>
+    <div class="chart" id="chartR"></div>
+    <details>
+      <summary>View as table</summary>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>Period</th><th class="amt">Spent</th><th class="amt">vs. budget</th></tr></thead>
+          <tbody id="rTable"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
 </div>
 
 <script>
@@ -209,7 +230,7 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
   var LS_KEY = "living-expenses-v2";
   var $ = function (id) { return document.getElementById(id); };
   var now = new Date();
-  var state = { year: now.getFullYear(), month: now.getMonth(), totals: new Array(12).fill(0), loaded: false, canWrite: true };
+  var state = { year: now.getFullYear(), month: now.getMonth(), totals: new Array(12).fill(0), next: new Array(12).fill(0), startMonth: 11, loaded: false, canWrite: true };
   var store = null, unsub = null, loadTimer = null;
 
   var usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -285,6 +306,25 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
     var quarters = [0, 1, 2, 3].map(function (q) { return Math.round((totals[q * 3] + totals[q * 3 + 1] + totals[q * 3 + 2]) * 100) / 100; });
     drawChart($("chartM"), totals.map(function (v, i) { return { label: MON[i], name: MONTH[i] + " " + state.year, value: v }; }), BUDGET, state.month, pickMonth, "Monthly spending bar chart. Exact values are in the table above.");
     drawChart($("chartQ"), quarters.map(function (v, i) { return { label: "Q" + (i + 1), name: "Q" + (i + 1) + " " + state.year + " (" + MON[i * 3] + "–" + MON[i * 3 + 2] + ")", value: v }; }), BUDGET * 3, Math.floor(state.month / 3), null, "Quarterly spending bar chart. Exact values are in View as table below.");
+    var cur = now.getFullYear() * 12 + now.getMonth(), curIdx = -1;
+    var rolling = [0, 1, 2, 3].map(function (k) {
+      var sum = 0, a = state.startMonth + k * 3, b = a + 2;
+      for (var j = a; j <= b; j++) sum += j < 12 ? totals[j] : state.next[j - 12];
+      var ya = state.year + (a > 11 ? 1 : 0), yb = state.year + (b > 11 ? 1 : 0);
+      if (cur >= state.year * 12 + a && cur <= state.year * 12 + b) curIdx = k;
+      return { label: MON[a % 12] + "–" + MON[b % 12], name: MON[a % 12] + (ya !== yb ? " " + ya : "") + " – " + MON[b % 12] + " " + yb, value: Math.round(sum * 100) / 100 };
+    });
+    if (document.activeElement !== $("startSel")) $("startSel").value = String(state.startMonth);
+    $("startSel").disabled = !state.canWrite;
+    drawChart($("chartR"), rolling, BUDGET * 3, curIdx, null, "Three-month spending bar chart. Exact values are in View as table below.");
+    var rb = $("rTable"); rb.textContent = "";
+    rolling.forEach(function (d) {
+      var tr = el("tr");
+      tr.appendChild(el("td", "", d.name));
+      tr.appendChild(el("td", "amt num", usd.format(d.value)));
+      tr.appendChild(el("td", "amt num", d.value > 0 ? diffText(d.value, BUDGET * 3) : "–"));
+      rb.appendChild(tr);
+    });
     var tb = $("qTable"); tb.textContent = "";
     quarters.forEach(function (v, i) {
       var tr = el("tr");
@@ -356,9 +396,16 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
     trs[i].scrollIntoView({ block: "center", behavior: "smooth" });
   }
   function setYear(y) {
-    state.year = y; state.totals = new Array(12).fill(0); state.loaded = false;
+    state.year = y; state.totals = new Array(12).fill(0); state.next = new Array(12).fill(0); state.loaded = false;
     setMsg(""); render(); store.watch(y);
   }
+  MONTH.forEach(function (name, i) { var o = el("option", "", name); o.value = String(i); $("startSel").appendChild(o); });
+  $("startSel").addEventListener("change", function () {
+    var v = parseInt($("startSel").value, 10), prev = state.startMonth;
+    if (!(v >= 0 && v < 12) || v === prev) return;
+    state.startMonth = v; render();
+    store.setStart(v).catch(function () { state.startMonth = prev; render(); setMsg("Couldn't save the starting month. Try again in a moment.", true); });
+  });
   $("yearPrev").addEventListener("click", function () { setYear(state.year - 1); });
   $("yearNext").addEventListener("click", function () { setYear(state.year + 1); });
 
@@ -369,30 +416,37 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
     return {
       watch: function (year) {
         state.totals = MON.map(function (_, i) { return Number(all[year + "-" + pad(i + 1)]) || 0; });
+        state.next = MON.map(function (_, i) { return Number(all[(year + 1) + "-" + pad(i + 1)]) || 0; });
+        if (all.start >= 0 && all.start < 12) state.startMonth = all.start;
         state.loaded = true; render();
       },
       set: function (year, i, v) {
         if (v > 0) all[year + "-" + pad(i + 1)] = v; else delete all[year + "-" + pad(i + 1)];
         try { localStorage.setItem(LS_KEY, JSON.stringify(all)); } catch (e) {}
         return Promise.resolve();
-      }
+      },
+      setStart: function (v) { all.start = v; try { localStorage.setItem(LS_KEY, JSON.stringify(all)); } catch (e) {} return Promise.resolve(); }
     };
   }
   function dbStore(db) {
-    var col = db.collection("months");
+    var col = db.collection("months"), pref = db.doc("settings/periods");
+    pref.onSnapshot(function (d) {
+      var o = d.exists ? d.data() : null, v = o ? Number(o.startMonth) - 1 : -1;
+      if (v >= 0 && v < 12 && v !== state.startMonth) { state.startMonth = v; render(); }
+    }, function () {});
     return {
       watch: function (year) {
         if (unsub) unsub();
         clearTimeout(loadTimer);
         loadTimer = setTimeout(function () { if (!state.loaded) setMsg("Still can't reach your saved amounts. Check your connection.", true); }, 10000);
-        unsub = col.where("year", "==", year).onSnapshot(function (snap) {
+        unsub = col.where("year", "in", [year, year + 1]).onSnapshot(function (snap) {
           if (year !== state.year) return;
-          var t = new Array(12).fill(0);
+          var t = new Array(12).fill(0), t2 = new Array(12).fill(0);
           snap.docs.forEach(function (d) {
             var o = d.data() || {}, mi = Number(o.month) - 1;
-            if (mi >= 0 && mi < 12) t[mi] = Number(o.amount) || 0;
+            if (mi >= 0 && mi < 12) (Number(o.year) === year ? t : t2)[mi] = Number(o.amount) || 0;
           });
-          state.totals = t;
+          state.totals = t; state.next = t2;
           if (!snap.metadata.fromCache || snap.size) {
             if (!state.loaded && $("msg").classList.contains("err")) setMsg("");
             state.loaded = true; clearTimeout(loadTimer);
@@ -406,7 +460,8 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
       set: function (year, i, v) {
         var doc = col.doc(year + "-" + pad(i + 1));
         return v > 0 ? doc.set({ year: year, month: i + 1, amount: v, updatedAt: Date.now() }) : doc.delete();
-      }
+      },
+      setStart: function (v) { return pref.set({ startMonth: v + 1 }); }
     };
   }
 
