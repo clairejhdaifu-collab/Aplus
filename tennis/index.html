@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>주니어 테니스 스포츠의학 노트</title>
+<meta name="claude:search" content="주니어 테니스 선수를 돌보는 침구사·보호자를 위한 스포츠의학 참고 앱. 코트에서 생기는 상황별 대처법, 소아 침술·수기 프로토콜, 부상 예방 루틴, 시합 플레이북, 훈련 부하 계산기와 훈련·통증 기록장을 탭으로 오가며 쓰고, 각 권고에는 논문과 학회 가이드라인 근거 등급이 붙어 있다. 하드코트 블루와 테니스공 옐로 색감의 한국어 페이지. Junior tennis sports medicine handbook, injury triage, pediatric acupuncture reference.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* layout idea: courtside handbook — sticky header with scrollable tabs, one reading column (max 860px), dense cards with a severity stripe on the left */
+:root{
+  --bg:#f1f4f2; --surface:#ffffff; --surface2:#e8eeea; --ink:#13201b; --muted:#56665f; --line:#d5ddd8;
+  --accent:#1b5a8e; --accent-ink:#ffffff; --ball:#d2e84a; --ball-ink:#1c2600;
+  --red:#b83227; --red-bg:#fbe9e6; --amber:#9a6408; --amber-bg:#fbf1d9; --green:#256f45; --green-bg:#e2f3e8;
+  --font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1513; --surface:#172220; --surface2:#1f2d2a; --ink:#e7efea; --muted:#9bada5; --line:#2b3a36;
+    --accent:#74b6ec; --accent-ink:#06223a; --ball:#d2e84a; --ball-ink:#1c2600;
+    --red:#ff8a7d; --red-bg:#3a1b17; --amber:#f0c060; --amber-bg:#35290f; --green:#7fd6a0; --green-bg:#143023;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1513; --surface:#172220; --surface2:#1f2d2a; --ink:#e7efea; --muted:#9bada5; --line:#2b3a36;
+  --accent:#74b6ec; --accent-ink:#06223a; --ball:#d2e84a; --ball-ink:#1c2600;
+  --red:#ff8a7d; --red-bg:#3a1b17; --amber:#f0c060; --amber-bg:#35290f; --green:#7fd6a0; --green-bg:#143023;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;padding:12px 0 8px}
+.brand .dot{width:18px;height:18px;border-radius:50%;background:var(--ball);border:2px solid var(--ink);flex:none}
+.brand h1{font-size:1.05rem;font-weight:700;letter-spacing:-.01em;flex:1;min-width:0}
+.brand .who{font-size:.8rem;color:var(--muted);white-space:nowrap}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;padding:6px 12px;border-radius:999px;border:1px solid transparent}
+nav.tabs a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+nav.tabs a:hover:not([aria-current="page"]){border-color:var(--line);color:var(--ink)}
+main{padding:20px 0 64px}
+section.view{display:none;flex-direction:column;gap:16px}
+section.view.on{display:flex}
+h2{font-size:1.35rem;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:1.05rem;font-weight:700;text-wrap:balance}
+h4{font-size:.82rem;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-bottom:4px}
+p.lead{color:var(--muted);max-width:65ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.notice{border-left:4px solid var(--amber);background:var(--amber-bg);padding:12px 14px;border-radius:6px;font-size:.92rem}
+.notice.red{border-color:var(--red);background:var(--red-bg)}
+.notice strong{font-weight:700}
+ul.list{padding-left:1.15em;display:flex;flex-direction:column;gap:4px}
+ul.list li::marker{color:var(--muted)}
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;vertical-align:middle}
+.pill.red{color:var(--red);background:var(--red-bg)} .pill.amber{color:var(--amber);background:var(--amber-bg)} .pill.green{color:var(--green);background:var(--green-bg)}
+.pill.ev{color:var(--muted);font-family:var(--font-mono)}
+.ref{font-family:var(--font-mono);font-size:.72rem;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:2px;color:var(--accent);white-space:nowrap}
+.search{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search input{flex:1;min-width:180px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:.86rem;font-weight:600;cursor:pointer;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details.sit{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:10px}
+details.sit.red{border-left-color:var(--red)} details.sit.amber{border-left-color:var(--amber)}
+details.sit>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:10px;align-items:flex-start}
+details.sit>summary::-webkit-details-marker{display:none}
+details.sit>summary .t{flex:1;min-width:0}
+details.sit>summary .t b{display:block;font-size:1.02rem}
+details.sit>summary .t span{color:var(--muted);font-size:.88rem}
+details.sit>summary::after{content:"＋";color:var(--muted);font-weight:700}
+details.sit[open]>summary::after{content:"－"}
+.sitbody{padding:0 16px 16px;display:grid;gap:14px}
+.blk{border-top:1px solid var(--line);padding-top:12px}
+.blk.acu{background:var(--surface2);border:0;border-radius:8px;padding:12px}
+.pts{font-family:var(--font-mono);font-size:.86rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;color:var(--muted);font-weight:700}
+.scroll{overflow-x:auto}
+.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+form.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:.8rem;font-weight:600;color:var(--muted)}
+label.f input,label.f select,label.f textarea{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:400;color:var(--ink);font-size:.95rem;width:100%}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sm{padding:3px 9px;font-size:.8rem}
+.checks{display:flex;flex-direction:column;gap:8px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:8px;background:var(--green-bg);border-left:4px solid var(--green)}
+.check.amber{background:var(--amber-bg);border-color:var(--amber)} .check.red{background:var(--red-bg);border-color:var(--red)}
+.check b{display:block}
+.check small{color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tile{background:var(--surface2);border-radius:8px;padding:10px 12px}
+.tile .v{font-family:var(--font-mono);font-size:1.4rem;font-weight:500;font-variant-numeric:tabular-nums}
+.tile .k{font-size:.78rem;color:var(--muted);font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:1px solid var(--line);padding-top:8px}
+.bars .b{flex:1;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.bars .b.pain{background:var(--red)}
+.bars .b.zero{background:var(--line)}
+.barlab{display:flex;gap:4px;font-size:.66rem;color:var(--muted);font-family:var(--font-mono)}
+.barlab span{flex:1;text-align:center}
+.tl{display:grid;gap:10px}
+.tl .row{display:grid;grid-template-columns:76px 1fr;gap:12px}
+.tl .when{font-family:var(--font-mono);font-size:.85rem;font-weight:500;background:var(--ball);color:var(--ball-ink);border-radius:6px;padding:4px 6px;text-align:center;align-self:start}
+.reflist{display:grid;gap:8px}
+.refitem{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.9rem;scroll-margin-top:110px}
+.refitem:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.refitem .id{font-family:var(--font-mono);color:var(--muted);font-size:.78rem}
+.refitem .note{color:var(--muted);margin-top:2px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:.88rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.muted{color:var(--muted)} .small{font-size:.86rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ex{font-size:.72rem;font-weight:700;color:var(--amber)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:420px){.tl .row{grid-template-columns:1fr}.brand .who{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><span class="dot" aria-hidden="true"></span><h1>주니어 테니스 스포츠의학 노트</h1><span class="who" id="who"></span></div>
+  <nav class="tabs" id="tabs" aria-label="화면">
+    <a href="#today">오늘</a><a href="#situations">상황별 대처</a><a href="#acupuncture">침술·수기</a><a href="#prevention">예방 루틴</a><a href="#tournament">시합</a><a href="#log">기록</a><a href="#evidence">근거</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<section class="view" id="v-today"></section>
+<section class="view" id="v-situations"></section>
+<section class="view" id="v-acupuncture"></section>
+<section class="view" id="v-prevention"></section>
+<section class="view" id="v-tournament"></section>
+<section class="view" id="v-log"></section>
+<section class="view" id="v-evidence"></section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+"use strict";
+var D=window.DATA, $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var VIEWS=["today","situations","acupuncture","prevention","tournament","log","evidence"];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+/* storage */
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var profile=load("tsm.profile",{name:"",birth:"",hand:"R",bh:"2"});
+var loadIn=load("tsm.load",{org:6,other:1,free:5,rest:2,sleep:10,months:10});
+var logs=load("tsm.logs",null);
+var usingExample=false;
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1800)}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function addDays(s,n){var d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function age(){ if(!profile.birth) return null; var p=profile.birth.split("-"),n=new Date(); var a=n.getFullYear()-+p[0]; if(n.getMonth()+1<+p[1]) a--; return a>=0&&a<25?a:null }
+function nm(){return profile.name||"우리 선수"}
+/* refs */
+var refOrder=Object.keys(D.refs);
+function R(ids){ if(!ids) return ""; return ids.map(function(id){var i=refOrder.indexOf(id); if(i<0) return ""; return '<a class="ref" href="#ref-'+id+'" data-ref="'+id+'" title="'+esc(D.refs[id].cite)+'">'+(i+1)+'</a>'}).join("") }
+function rich(s){ return String(s).replace(/\[\[([a-z0-9_,\-]+)\]\]/gi,function(_,ids){return R(ids.split(","))}) }
+function ul(a){return '<ul class="list">'+a.map(function(x){return "<li>"+rich(x)+"</li>"}).join("")+"</ul>"}
+var EV={A:"근거 A · 체계적 고찰·가이드라인",B:"근거 B · 제한적 임상연구",C:"근거 C · 전문가 합의·전통적 사용"};
+function evp(g){return g?'<span class="pill ev" title="'+EV[g]+'">'+EV[g].split(" · ")[0]+'</span>':""}
+
+/* ---------- TODAY ---------- */
+function loadChecks(){
+  var a=age(), A=a==null?9:a, L=loadIn, org=(+L.org||0)+(+L.other||0), out=[];
+  function add(lv,t,s){out.push({lv:lv,t:t,s:s})}
+  if(org>A) add("red","조직적 훈련 주 "+org+"시간 · 나이("+A+"세)보다 많음","주당 조직적 운동 시간이 만 나이 숫자를 넘으면 과사용 부상과 연관됩니다. 레슨·팀·시합 중 하나를 줄이세요."+R(["jayanthi2015"]));
+  else add("green","조직적 훈련 주 "+org+"시간 · 나이("+A+"세) 이내","주당 시간 ≤ 만 나이 기준을 지키고 있습니다."+R(["jayanthi2015"]));
+  var fr=+L.free||0, ratio=fr>0?org/fr:Infinity;
+  if(ratio>2) add("amber","조직적 운동 : 자유 놀이 = "+(fr>0?ratio.toFixed(1):"∞")+" : 1","비율이 2:1을 넘으면 부상 위험과 연관됩니다. 놀이터·자전거·수영 같은 자유 놀이 시간을 늘리세요."+R(["jayanthi2015"]));
+  else add("green","조직적 운동 : 자유 놀이 = "+ratio.toFixed(1)+" : 1","2:1 이내입니다."+R(["jayanthi2015"]));
+  if(+L.rest<1) add("red","완전 휴식일 없음","주 1~2일은 조직적 운동에서 완전히 쉬게 하세요."+R(["brenner2016","difiori2014"]));
+  else add("green","휴식일 주 "+L.rest+"일","주 1일 이상 휴식 권고를 지키고 있습니다."+R(["brenner2016"]));
+  if(+L.sleep<9) add("amber","수면 "+L.sleep+"시간","만 6~12세 권장 수면은 9~12시간입니다. 수면 부족은 부상 위험 증가와 연관됩니다."+R(["paruthi2016","milewski2014"]));
+  else add("green","수면 "+L.sleep+"시간","9~12시간 권장 범위입니다."+R(["paruthi2016"]));
+  if(+L.months>8) add("amber","테니스만 연 "+L.months+"개월","한 종목을 연 8개월 넘게 하면 조기 전문화 기준에 해당합니다. 종목에서 떠나는 기간과 다른 운동을 섞으세요."+R(["brenner2016","jayanthi2013"]));
+  else add("green","테니스 연 "+L.months+"개월","연 8개월 이내입니다."+R(["brenner2016"]));
+  return out;
+}
+function weekStats(){
+  var t=today(), w=0, w4=0, pain=0, sl=[], n=0;
+  (logs||[]).forEach(function(e){
+    var diff=Math.round((new Date(t+"T12:00:00")-new Date(e.date+"T12:00:00"))/864e5);
+    var ld=(+e.min||0)*(+e.rpe||0);
+    if(diff>=0&&diff<7){w+=+e.min||0;n+=ld;pain=Math.max(pain,+e.pain||0);if(e.sleep)sl.push(+e.sleep)}
+    if(diff>=0&&diff<28){w4+=ld}
+  });
+  return {min:w,load:n,chronic:w4/4,pain:pain,sleep:sl.length?(sl.reduce(function(a,b){return a+b},0)/sl.length):null};
+}
+function renderToday(){
+  var a=age(), L=loadIn, ws=weekStats();
+  var checks=loadChecks();
+  var worst=checks.some(function(c){return c.lv=="red"})?"red":checks.some(function(c){return c.lv=="amber"})?"amber":"green";
+  var h='<h2>'+esc(nm())+'의 오늘</h2>'+
+  '<p class="lead">프로필과 이번 주 일정을 넣으면 논문에서 쓰는 부하 기준과 바로 대조합니다. 입력한 내용은 이 기기 브라우저에만 저장됩니다.</p>'+
+  '<div class="notice"><strong>이 앱의 한계.</strong> 참고 자료이며 진단을 대신하지 않습니다. 성장기 아이의 뼈·성장판 통증은 침이나 수기 치료 전에 소아정형외과·스포츠의학과 평가가 먼저입니다. 응급 신호는 <a href="#situations">상황별 대처</a>의 빨간 항목을 보세요.</div>'+
+  '<div class="card"><h3>프로필</h3><form class="fields" id="pf" style="margin-top:10px">'+
+   '<label class="f">이름<input id="pf-name" value="'+esc(profile.name)+'" placeholder="예: 이름 또는 별명"></label>'+
+   '<label class="f">생년월<input id="pf-birth" type="month" value="'+esc(profile.birth)+'"></label>'+
+   '<label class="f">주 사용 손<select id="pf-hand"><option value="R"'+(profile.hand=="R"?" selected":"")+'>오른손</option><option value="L"'+(profile.hand=="L"?" selected":"")+'>왼손</option></select></label>'+
+   '<label class="f">백핸드<select id="pf-bh"><option value="2"'+(profile.bh=="2"?" selected":"")+'>양손</option><option value="1"'+(profile.bh=="1"?" selected":"")+'>한손</option></select></label>'+
+  '</form><p class="small muted" style="margin-top:8px">'+(a==null?'생년월을 넣기 전에는 만 9세 <span class="ex">예시</span> 기준으로 계산합니다.':'만 '+a+'세 기준으로 계산합니다.')+' '+(D.stageNote?rich(D.stageNote(a==null?9:a,profile)):"")+'</p></div>'+
+  '<div class="card"><div class="row" style="justify-content:space-between"><h3>이번 주 부하 점검</h3><span class="pill '+worst+'">'+({red:"조정 필요",amber:"주의",green:"양호"}[worst])+'</span></div>'+
+  '<form class="fields" id="lf" style="margin:10px 0 12px">'+
+   '<label class="f">테니스 레슨·팀·시합 (시간/주)<input id="lf-org" type="number" min="0" step="0.5" value="'+L.org+'"></label>'+
+   '<label class="f">다른 조직적 운동 (시간/주)<input id="lf-other" type="number" min="0" step="0.5" value="'+L.other+'"></label>'+
+   '<label class="f">자유 놀이 (시간/주)<input id="lf-free" type="number" min="0" step="0.5" value="'+L.free+'"></label>'+
+   '<label class="f">완전 휴식일 (일/주)<input id="lf-rest" type="number" min="0" max="7" value="'+L.rest+'"></label>'+
+   '<label class="f">평균 수면 (시간)<input id="lf-sleep" type="number" min="4" max="14" step="0.5" value="'+L.sleep+'"></label>'+
+   '<label class="f">테니스 하는 달 (개월/년)<input id="lf-months" type="number" min="0" max="12" value="'+L.months+'"></label>'+
+  '</form><div class="checks" id="checks">'+checks.map(function(c){return '<div class="check '+c.lv+'"><div><b>'+c.t+'</b><small>'+c.s+'</small></div></div>'}).join("")+'</div></div>'+
+  '<div class="card"><div class="row" style="justify-content:space-between"><h3>최근 7일 기록 요약</h3>'+(usingExample?'<span class="ex">예시 데이터</span>':'')+'</div>'+
+   '<div class="tiles" style="margin-top:10px">'+
+   '<div class="tile"><div class="v">'+(ws.min/60).toFixed(1)+'<small> h</small></div><div class="k">훈련 시간</div></div>'+
+   '<div class="tile"><div class="v">'+Math.round(ws.load)+'</div><div class="k">부하 (분×RPE)</div></div>'+
+   '<div class="tile"><div class="v">'+ws.pain+'<small>/10</small></div><div class="k">최고 통증</div></div>'+
+   '<div class="tile"><div class="v">'+(ws.sleep?ws.sleep.toFixed(1):"–")+'<small> h</small></div><div class="k">평균 수면</div></div></div>'+
+   '<p class="small muted" style="margin-top:8px"><a href="#log">기록 탭</a>에서 매일 1분만 적으면 채워집니다.</p></div>'+
+  '<div class="card"><h3>통증 신호등</h3><p class="small muted">아이에게 0~10 숫자나 얼굴 그림으로 물어보세요.'+R(["hicks2001"])+'</p><div class="checks" style="margin-top:8px">'+D.painLights.map(function(p){return '<div class="check '+p.lv+'"><div><b>'+p.t+'</b><small>'+rich(p.s)+'</small></div></div>'}).join("")+'</div></div>';
+  $("#v-today").innerHTML=h;
+  $$("#pf input,#pf select").forEach(function(el){el.addEventListener("change",function(){profile={name:$("#pf-name").value.trim(),birth:$("#pf-birth").value,hand:$("#pf-hand").value,bh:$("#pf-bh").value};save("tsm.profile",profile);who();renderToday()})});
+  $$("#lf input").forEach(function(el){el.addEventListener("change",function(){["org","other","free","rest","sleep","months"].forEach(function(k){loadIn[k]=+$("#lf-"+k).value||0});save("tsm.load",loadIn);renderToday()})});
+}
+function who(){var a=age();$("#who").textContent=(profile.name||"")+(a!=null?" · 만 "+a+"세":"")}
+
+/* ---------- SITUATIONS ---------- */
+var sitQ="", sitCat="all";
+function sitHTML(s){
+  var b='<div class="sitbody">';
+  if(s.what) b+='<div><h4>무슨 상황인가</h4><p>'+rich(s.what)+'</p></div>';
+  b+='<div class="blk"><h4>지금 할 일</h4>'+ul(s.now)+'</div>';
+  if(s.dont) b+='<div class="blk"><h4>하지 말 것</h4>'+ul(s.dont)+'</div>';
+  if(s.flags) b+='<div class="blk"><h4>병원에 가야 하는 신호</h4><div class="notice red">'+ul(s.flags)+'</div></div>';
+  if(s.acu){ b+='<div class="blk acu"><h4>침술·수기 '+evp(s.acu.ev)+'</h4>'+(s.acu.note?'<p>'+rich(s.acu.note)+'</p>':'')+(s.acu.pts?'<p class="pts" style="margin-top:6px">'+rich(s.acu.pts)+'</p>':'')+(s.acu.how?ul(s.acu.how):'')+(s.acu.avoid?'<p class="small" style="margin-top:6px"><b>피할 것:</b> '+rich(s.acu.avoid)+'</p>':'')+'</div>'; }
+  if(s.back) b+='<div class="blk"><h4>복귀 기준</h4>'+ul(s.back)+'</div>';
+  if(s.tip) b+='<div class="blk"><h4>테니스 팁</h4>'+ul(s.tip)+'</div>';
+  if(s.refs) b+='<div class="small muted">근거 '+R(s.refs)+'</div>';
+  return b+'</div>';
+}
+function renderSituations(){
+  var cats=[["all","전체"]].concat(D.cats);
+  var h='<h2>상황별 대처</h2><p class="lead">코트와 집에서 생기는 상황을 눌러 보세요. 왼쪽 띠 색이 긴급도입니다. 빨강은 즉시 중단·진료, 노랑은 훈련 조정과 관찰, 초록은 집에서 관리.</p>'+
+  '<div class="search"><input id="sq" type="search" placeholder="검색: 발목, 어깨, 더위, 긴장…" value="'+esc(sitQ)+'" aria-label="상황 검색"></div>'+
+  '<div class="chips" id="sc">'+cats.map(function(c){return '<button class="chip" type="button" data-c="'+c[0]+'" aria-pressed="'+(sitCat==c[0])+'">'+c[1]+'</button>'}).join("")+'</div><div id="sl" style="display:grid;gap:10px"></div>';
+  $("#v-situations").innerHTML=h;
+  function draw(){
+    var q=sitQ.toLowerCase();
+    var list=D.situations.filter(function(s){ if(sitCat!="all"&&s.cat!=sitCat) return false; if(!q) return true; return JSON.stringify(s).toLowerCase().indexOf(q)>=0 });
+    $("#sl").innerHTML=list.length?list.map(function(s){return '<details class="sit '+s.lv+'" id="s-'+s.id+'"><summary><div class="t"><b>'+esc(s.title)+'</b><span>'+esc(s.sub)+'</span></div><span class="pill '+s.lv+'">'+({red:"즉시",amber:"조정",green:"관리"}[s.lv])+'</span></summary>'+sitHTML(s)+'</details>'}).join(""):'<p class="muted">"'+esc(sitQ)+'"에 맞는 항목이 없습니다. 부위 이름이나 증상 한 단어로 다시 찾아보세요.</p>';
+  }
+  draw();
+  $("#sq").addEventListener("input",function(e){sitQ=e.target.value;draw()});
+  $$("#sc .chip").forEach(function(c){c.addEventListener("click",function(){sitCat=c.dataset.c;$$("#sc .chip").forEach(function(x){x.setAttribute("aria-pressed",x==c)});draw()})});
+}
+
+/* ---------- generic article views ---------- */
+function articleHTML(sec){
+  return '<div class="card"><div class="row" style="justify-content:space-between"><h3>'+esc(sec.title)+'</h3>'+evp(sec.ev)+'</div>'+(sec.p?'<p style="margin-top:6px">'+rich(sec.p)+'</p>':'')+(sec.items?'<div style="margin-top:8px">'+ul(sec.items)+'</div>':'')+(sec.table?tableHTML(sec.table):'')+(sec.after?'<p class="small muted" style="margin-top:8px">'+rich(sec.after)+'</p>':'')+'</div>';
+}
+function tableHTML(t){return '<div class="scroll" style="margin-top:8px"><table><thead><tr>'+t.head.map(function(x){return "<th>"+x+"</th>"}).join("")+'</tr></thead><tbody>'+t.rows.map(function(r){return "<tr>"+r.map(function(c){return "<td>"+rich(c)+"</td>"}).join("")+"</tr>"}).join("")+'</tbody></table></div>'}
+function renderAcu(){
+  $("#v-acupuncture").innerHTML='<h2>침술·수기 프로토콜</h2><p class="lead">면허 침구사가 성장기 테니스 선수에게 적용할 때의 원칙, 자극량, 금기, 그리고 적응증별 근거 수준입니다. 근거 등급을 낮게 매긴 항목은 해도 된다는 뜻이 아니라 효과가 확인되지 않았다는 뜻입니다.</p>'+
+  '<div class="notice"><strong>먼저 가려낼 것.</strong> 뼈 압통, 야간통, 부종, 절뚝거림, 2주 넘게 이어지는 통증은 영상 검사가 먼저입니다. 침으로 통증이 줄면 성장판 손상을 놓칠 수 있습니다.</div>'+
+  D.acu.map(articleHTML).join("");
+}
+function renderPrev(){
+  $("#v-prevention").innerHTML='<h2>예방 루틴</h2><p class="lead">부상의 대부분은 과사용에서 옵니다. 매주 지킬 규칙과 매일 10~15분 루틴입니다.</p>'+D.prevention.map(articleHTML).join("");
+}
+function renderTour(){
+  $("#v-tournament").innerHTML='<h2>시합 플레이북</h2><p class="lead">지역 토너먼트 기준 일주일 전부터 다음 날까지의 순서입니다.</p>'+
+  '<div class="card"><div class="tl">'+D.tournament.map(function(r){return '<div class="row"><div class="when">'+r.when+'</div><div><b>'+esc(r.title)+'</b>'+ul(r.items)+'</div></div>'}).join("")+'</div></div>'+
+  D.tournamentExtra.map(articleHTML).join("");
+}
+
+/* ---------- LOG ---------- */
+function exampleLogs(){
+  var t=today(), ex=[[13,60,5,0,10,"그룹 레슨"],[12,0,0,0,10.5,"휴식"],[11,90,6,2,9.5,"주니어 팀 · 발뒤꿈치 살짝"],[9,60,4,1,10,"개인 레슨 · 서브"],[8,45,3,0,10,"자유 랠리"],[6,120,7,3,9,"토너먼트 2경기 · 발뒤꿈치"],[5,0,0,2,10.5,"휴식 · 종아리 지압 KI3 BL57 압봉"],[4,60,5,1,10,"그룹 레슨"],[2,90,6,1,9.5,"주니어 팀"],[1,60,5,0,10,"개인 레슨"]];
+  return ex.map(function(e,i){return {id:"ex"+i,date:addDays(t,-e[0]),min:e[1],rpe:e[2],pain:e[3],sleep:e[4],note:e[5]}});
+}
+function renderLog(){
+  var list=(logs||[]).slice().sort(function(a,b){return a.date<b.date?1:-1});
+  var t=today(), days=[], i;
+  for(i=13;i>=0;i--){var d=addDays(t,-i),m=0,p=0;list.forEach(function(e){if(e.date==d){m+=(+e.min||0)*(+e.rpe||0);p=Math.max(p,+e.pain||0)}});days.push({d:d,l:m,p:p})}
+  var mx=Math.max.apply(null,days.map(function(x){return x.l}).concat([1]));
+  var ws=weekStats(), ratio=ws.chronic>0?ws.load/ws.chronic:null;
+  var h='<h2>훈련·통증 기록</h2><p class="lead">하루 한 줄. 훈련 시간, 아이가 느낀 힘든 정도(RPE 0~10), 통증, 수면, 해준 치료를 적습니다. 이 기기에만 저장됩니다.</p>'+
+  (usingExample?'<div class="notice"><strong>지금 보이는 것은 예시 데이터입니다.</strong> 첫 기록을 추가하면 예시는 사라집니다. <button class="btn sm ghost" type="button" id="clr-ex">예시 지우기</button></div>':'')+
+  '<div class="card"><h3>오늘 기록 추가</h3><form class="fields" id="lg" style="margin-top:10px">'+
+   '<label class="f">날짜<input id="lg-date" type="date" value="'+t+'"></label>'+
+   '<label class="f">훈련 (분)<input id="lg-min" type="number" min="0" step="5" value="60"></label>'+
+   '<label class="f">힘든 정도 RPE 0~10<input id="lg-rpe" type="number" min="0" max="10" value="5"></label>'+
+   '<label class="f">통증 0~10<input id="lg-pain" type="number" min="0" max="10" value="0"></label>'+
+   '<label class="f">수면 (시간)<input id="lg-sleep" type="number" min="0" max="14" step="0.5" value="10"></label>'+
+   '<label class="f" style="grid-column:1/-1">메모 · 통증 부위 · 치료 (혈위, 자극법, 유침 시간)<textarea id="lg-note" rows="2" placeholder="예: 오른 발뒤꿈치 3/10, 종아리 지압 + KI3·BL57 압봉"></textarea></label>'+
+   '<div style="grid-column:1/-1" class="row"><button class="btn" type="submit">기록 저장</button><button class="btn ghost" type="button" id="lg-copy">전체 기록 복사</button></div></form></div>'+
+  '<div class="card"><h3>최근 14일 부하</h3><p class="small muted">막대 높이 = 훈련 분 × RPE. 통증 3 이상인 날은 빨간 막대.</p>'+
+   '<div class="bars" role="img" aria-label="최근 14일 훈련 부하 막대그래프">'+days.map(function(x){return '<div class="b'+(x.l==0?" zero":"")+(x.p>=3?" pain":"")+'" style="height:'+Math.max(2,Math.round(x.l/mx*100))+'%" title="'+x.d+' · 부하 '+x.l+' · 통증 '+x.p+'"></div>'}).join("")+'</div>'+
+   '<div class="barlab">'+days.map(function(x){return "<span>"+(+x.d.slice(8))+"</span>"}).join("")+'</div>'+
+   '<div class="tiles" style="margin-top:12px"><div class="tile"><div class="v">'+Math.round(ws.load)+'</div><div class="k">이번 7일 부하</div></div><div class="tile"><div class="v">'+Math.round(ws.chronic)+'</div><div class="k">4주 주간 평균</div></div><div class="tile"><div class="v">'+(ratio?ratio.toFixed(2):"–")+'</div><div class="k">이번 주 ÷ 4주 평균</div></div></div>'+
+   '<p class="small muted" style="margin-top:8px">'+rich(D.acwrNote)+'</p></div>'+
+  '<div class="card"><h3>기록 목록</h3><div class="scroll"><table><thead><tr><th>날짜</th><th>분</th><th>RPE</th><th>통증</th><th>수면</th><th>메모</th><th></th></tr></thead><tbody>'+
+   (list.length?list.map(function(e){return '<tr><td class="num">'+e.date.slice(5)+'</td><td class="num">'+e.min+'</td><td class="num">'+e.rpe+'</td><td class="num">'+(e.pain>=3?'<span class="pill red">'+e.pain+'</span>':e.pain)+'</td><td class="num">'+(e.sleep||"")+'</td><td>'+esc(e.note||"")+'</td><td><button class="btn sm ghost" type="button" data-del="'+e.id+'" aria-label="'+e.date+' 기록 삭제">삭제</button></td></tr>'}).join(""):'<tr><td colspan="7" class="muted">아직 기록이 없습니다.</td></tr>')+'</tbody></table></div></div>';
+  $("#v-log").innerHTML=h;
+  $("#lg").addEventListener("submit",function(ev){ev.preventDefault();
+    if(usingExample){logs=[];usingExample=false}
+    logs.push({id:"l"+Date.now(),date:$("#lg-date").value||t,min:+$("#lg-min").value||0,rpe:+$("#lg-rpe").value||0,pain:+$("#lg-pain").value||0,sleep:+$("#lg-sleep").value||0,note:$("#lg-note").value.trim()});
+    save("tsm.logs",logs);toast("기록을 저장했습니다");renderLog();renderToday()});
+  $("#lg-copy").addEventListener("click",function(){
+    var txt="날짜\t분\tRPE\t통증\t수면\t메모\n"+list.map(function(e){return [e.date,e.min,e.rpe,e.pain,e.sleep,e.note||""].join("\t")}).join("\n");
+    try{navigator.clipboard.writeText(txt).then(function(){toast("복사했습니다. 메모나 시트에 붙여넣으세요")},function(){toast("복사가 막혔습니다. 목록을 직접 선택해 복사하세요")})}catch(e){toast("복사가 막혔습니다. 목록을 직접 선택해 복사하세요")}});
+  var ce=$("#clr-ex"); if(ce) ce.addEventListener("click",function(){logs=[];usingExample=false;save("tsm.logs",logs);renderLog();renderToday()});
+  $$("[data-del]").forEach(function(b){b.addEventListener("click",function(){ if(usingExample){logs=logs.filter(function(e){return e.id!=b.dataset.del})}else{logs=logs.filter(function(e){return e.id!=b.dataset.del});save("tsm.logs",logs)} renderLog();renderToday()})});
+}
+
+/* ---------- EVIDENCE ---------- */
+var evQ="";
+function renderEv(){
+  $("#v-evidence").innerHTML='<h2>근거 목록</h2><p class="lead">앱의 번호가 가리키는 문헌입니다. 각 항목은 PubMed·학회지·공식 기관 페이지에서 서지 정보를 대조했습니다. 링크로 원문 초록을 직접 확인하세요.</p>'+
+  '<div class="card"><h3>근거 등급 읽는 법</h3><div class="scroll"><table><tbody><tr><td><span class="pill ev">근거 A</span></td><td>체계적 고찰, 메타분석, 주요 학회 합의문·가이드라인이 같은 방향</td></tr><tr><td><span class="pill ev">근거 B</span></td><td>소수의 임상시험이나 관찰 연구. 결과가 엇갈리거나 성인 자료를 아이에게 빌려 쓴 경우 포함</td></tr><tr><td><span class="pill ev">근거 C</span></td><td>전문가 합의, 교과서, 전통적 사용. 임상시험으로 확인되지 않음</td></tr></tbody></table></div><p class="small muted" style="margin-top:8px">'+rich(D.evNote)+'</p></div>'+
+  '<div class="search"><input id="eq" type="search" placeholder="저자, 주제, 연도로 찾기" aria-label="문헌 검색" value="'+esc(evQ)+'"></div><div class="reflist" id="rl"></div>';
+  function draw(){var q=evQ.toLowerCase();
+    $("#rl").innerHTML=refOrder.map(function(id,i){var r=D.refs[id]; if(q&&(r.cite+" "+(r.note||"")+" "+(r.type||"")).toLowerCase().indexOf(q)<0) return ""; return '<div class="refitem" id="ref-'+id+'"><span class="id">['+(i+1)+'] '+esc(r.type||"")+'</span><div>'+esc(r.cite)+(r.url?' <a href="'+esc(r.url)+'" target="_blank" rel="noopener">원문</a>':'')+'</div>'+(r.note?'<div class="note">'+esc(r.note)+'</div>':'')+'</div>'}).join("")}
+  draw(); $("#eq").addEventListener("input",function(e){evQ=e.target.value;draw()});
+}
+
+/* ---------- router ---------- */
+function route(){
+  var h=(location.hash||"#today").slice(1), target=null;
+  if(h.indexOf("ref-")===0){target=h;h="evidence";if(evQ){evQ="";renderEv()}}
+  if(VIEWS.indexOf(h)<0) h="today";
+  VIEWS.forEach(function(v){$("#v-"+v).classList.toggle("on",v==h)});
+  $$("#tabs a").forEach(function(a){if(a.getAttribute("href")=="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(target){var el=document.getElementById(target);if(el)el.scrollIntoView({block:"center"})}else window.scrollTo(0,0);
+}
+if(logs===null||(!logs.length&&!load("tsm.logs",null))){logs=exampleLogs();usingExample=true}
+who();renderToday();renderSituations();renderAcu();renderPrev();renderTour();renderLog();renderEv();route();
+window.addEventListener("hashchange",route);
+})();
+</script>
+</body>
+</html>
