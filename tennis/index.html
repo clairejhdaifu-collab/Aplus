@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>주니어 테니스 스포츠의학 노트</title>
-<meta name="claude:search" content="주니어 테니스 선수를 돌보는 침구사·보호자를 위한 스포츠의학 참고 앱. 코트에서 생기는 상황별 대처법, 소아 침술·수기 프로토콜, 부상 예방 루틴, 시합 플레이북, 훈련 부하 계산기와 훈련·통증 기록장을 탭으로 오가며 쓰고, 각 권고에는 논문과 학회 가이드라인 근거 등급이 붙어 있다. 하드코트 블루와 테니스공 옐로 색감의 한국어 페이지. Junior tennis sports medicine handbook, injury triage, pediatric acupuncture reference.">
+<meta name="claude:search" content="주니어 테니스 선수를 돌보는 침구사·보호자를 위한 스포츠의학 참고 앱. 코트에서 생기는 상황별 대처법, 소아 침술·수기 프로토콜, 부상 예방 루틴, 시합 플레이북, 대회 의료 대기 응급 대처, 훈련 부하 계산기와 기기 간에 동기화되는 훈련·통증 기록장을 탭으로 오가며 쓰고, 각 권고에는 논문과 학회 가이드라인 근거 등급이 붙어 있다. 하드코트 블루와 테니스공 옐로 색감의 한국어 페이지. Junior tennis sports medicine handbook, injury triage, pediatric acupuncture reference.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
@@ -43,6 +43,9 @@ header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bot
 .brand{display:flex;align-items:center;gap:10px;padding:12px 0 8px}
 .brand .dot{width:18px;height:18px;border-radius:50%;background:var(--ball);border:2px solid var(--ink);flex:none}
 .brand h1{font-size:1.05rem;font-weight:700;letter-spacing:-.01em;flex:1;min-width:0}
+.sync{font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.sync.on{color:var(--green);border-color:var(--green);background:var(--green-bg)}
+.sync.warn{color:var(--amber);border-color:var(--amber);background:var(--amber-bg)}
 .brand .who{font-size:.8rem;color:var(--muted);white-space:nowrap}
 nav.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
 nav.tabs::-webkit-scrollbar{display:none}
@@ -130,9 +133,9 @@ label.f input,label.f select,label.f textarea{padding:8px 10px;border:1px solid 
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="brand"><span class="dot" aria-hidden="true"></span><h1>주니어 테니스 스포츠의학 노트</h1><span class="who" id="who"></span></div>
+  <div class="brand"><span class="dot" aria-hidden="true"></span><h1>주니어 테니스 스포츠의학 노트</h1><span class="who" id="who"></span><span class="sync" id="sync" role="status">이 기기에 저장</span></div>
   <nav class="tabs" id="tabs" aria-label="화면">
-    <a href="#today">오늘</a><a href="#situations">상황별 대처</a><a href="#acupuncture">침술·수기</a><a href="#prevention">예방 루틴</a><a href="#tournament">시합</a><a href="#log">기록</a><a href="#evidence">근거</a>
+    <a href="#today">오늘</a><a href="#situations">상황별 대처</a><a href="#acupuncture">침술·수기</a><a href="#prevention">예방 루틴</a><a href="#tournament">시합</a><a href="#standby">대회 의료 대기</a><a href="#log">기록</a><a href="#evidence">근거</a>
   </nav>
 </div></header>
 
@@ -142,6 +145,7 @@ label.f input,label.f select,label.f textarea{padding:8px 10px;border:1px solid 
 <section class="view" id="v-acupuncture"></section>
 <section class="view" id="v-prevention"></section>
 <section class="view" id="v-tournament"></section>
+<section class="view" id="v-standby"></section>
 <section class="view" id="v-log"></section>
 <section class="view" id="v-evidence"></section>
 </main>
@@ -149,11 +153,12 @@ label.f input,label.f select,label.f textarea{padding:8px 10px;border:1px solid 
 
 <script src="data.js"></script>
 <script src="data-acu.js"></script>
+<script src="data-standby.js"></script>
 <script>
 (function(){
 "use strict";
 var D=window.DATA, $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var VIEWS=["today","situations","acupuncture","prevention","tournament","log","evidence"];
+var VIEWS=["today","situations","acupuncture","prevention","tournament","standby","log","evidence"];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 /* storage */
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
@@ -207,7 +212,7 @@ function renderToday(){
   var checks=loadChecks();
   var worst=checks.some(function(c){return c.lv=="red"})?"red":checks.some(function(c){return c.lv=="amber"})?"amber":"green";
   var h='<h2>'+esc(nm())+'의 오늘</h2>'+
-  '<p class="lead">프로필과 이번 주 일정을 넣으면 논문에서 쓰는 부하 기준과 바로 대조합니다. 입력한 내용은 이 기기 브라우저에만 저장됩니다.</p>'+
+  '<p class="lead">프로필과 이번 주 일정을 넣으면 논문에서 쓰는 부하 기준과 바로 대조합니다. '+storeNote()+'</p>'+
   '<div class="notice"><strong>이 앱의 한계.</strong> 참고 자료이며 진단을 대신하지 않습니다. 성장기 아이의 뼈·성장판 통증은 침이나 수기 치료 전에 소아정형외과·스포츠의학과 평가가 먼저입니다. 응급 신호는 <a href="#situations">상황별 대처</a>의 빨간 항목을 보세요.</div>'+
   '<div class="card"><h3>프로필</h3><form class="fields" id="pf" style="margin-top:10px">'+
    '<label class="f">이름<input id="pf-name" value="'+esc(profile.name)+'" placeholder="예: 이름 또는 별명"></label>'+
@@ -233,8 +238,8 @@ function renderToday(){
    '<p class="small muted" style="margin-top:8px"><a href="#log">기록 탭</a>에서 매일 1분만 적으면 채워집니다.</p></div>'+
   '<div class="card"><h3>통증 신호등</h3><p class="small muted">아이에게 0~10 숫자나 얼굴 그림으로 물어보세요.'+R(["hicks2001"])+'</p><div class="checks" style="margin-top:8px">'+D.painLights.map(function(p){return '<div class="check '+p.lv+'"><div><b>'+p.t+'</b><small>'+rich(p.s)+'</small></div></div>'}).join("")+'</div></div>';
   $("#v-today").innerHTML=h;
-  $$("#pf input,#pf select").forEach(function(el){el.addEventListener("change",function(){profile={name:$("#pf-name").value.trim(),birth:$("#pf-birth").value,hand:$("#pf-hand").value,bh:$("#pf-bh").value};save("tsm.profile",profile);who();renderToday()})});
-  $$("#lf input").forEach(function(el){el.addEventListener("change",function(){["org","other","free","rest","sleep","months"].forEach(function(k){loadIn[k]=+$("#lf-"+k).value||0});save("tsm.load",loadIn);renderToday()})});
+  $$("#pf input,#pf select").forEach(function(el){el.addEventListener("change",function(){profile={name:$("#pf-name").value.trim(),birth:$("#pf-birth").value,hand:$("#pf-hand").value,bh:$("#pf-bh").value};save("tsm.profile",profile);pushDoc("profile",{kind:"profile",name:profile.name,birth:profile.birth,hand:profile.hand,bh:profile.bh});who();renderToday()})});
+  $$("#lf input").forEach(function(el){el.addEventListener("change",function(){["org","other","free","rest","sleep","months"].forEach(function(k){loadIn[k]=+$("#lf-"+k).value||0});save("tsm.load",loadIn);pushDoc("load",Object.assign({kind:"load"},loadIn));renderToday()})});
 }
 function who(){var a=age();$("#who").textContent=(profile.name||"")+(a!=null?" · 만 "+a+"세":"")}
 
@@ -281,6 +286,14 @@ function renderAcu(){
 function renderPrev(){
   $("#v-prevention").innerHTML='<h2>예방 루틴</h2><p class="lead">부상의 대부분은 과사용에서 옵니다. 매주 지킬 규칙과 매일 10~15분 루틴입니다.</p>'+D.prevention.map(articleHTML).join("");
 }
+function renderStandby(){
+  var S=D.standby;
+  $("#v-standby").innerHTML='<h2>대회 의료 대기</h2><p class="lead">대회 현장에서 의료 담당으로 대기할 때의 준비와 상황별 대처입니다. 내 아이가 아니라 모든 연령의 선수와 관중이 대상입니다.</p>'+
+  '<div class="notice red"><strong>원칙 세 가지.</strong> 반응이 없으면 911과 가슴 압박. 더위에 의식이 흐리면 먼저 식히기. 머리·목·뼈가 의심되면 침을 놓지 않고 보내기.</div>'+
+  S.intro.map(articleHTML).join("")+'<h3>상황별 대처</h3><div style="display:grid;gap:10px">'+
+  S.sits.map(function(s){return '<details class="sit '+s.lv+'" id="'+s.id+'"><summary><div class="t"><b>'+esc(s.title)+'</b><span>'+esc(s.sub)+'</span></div><span class="pill '+s.lv+'">'+({red:"즉시",amber:"판단",green:"관리"}[s.lv])+'</span></summary>'+sitHTML(s)+'</details>'}).join("")+'</div>'+
+  S.after.map(articleHTML).join("");
+}
 function renderTour(){
   $("#v-tournament").innerHTML='<h2>시합 플레이북</h2><p class="lead">지역 토너먼트 기준 일주일 전부터 다음 날까지의 순서입니다.</p>'+
   '<div class="card"><div class="tl">'+D.tournament.map(function(r){return '<div class="row"><div class="when">'+r.when+'</div><div><b>'+esc(r.title)+'</b>'+ul(r.items)+'</div></div>'}).join("")+'</div></div>'+
@@ -298,7 +311,7 @@ function renderLog(){
   for(i=13;i>=0;i--){var d=addDays(t,-i),m=0,p=0;list.forEach(function(e){if(e.date==d){m+=(+e.min||0)*(+e.rpe||0);p=Math.max(p,+e.pain||0)}});days.push({d:d,l:m,p:p})}
   var mx=Math.max.apply(null,days.map(function(x){return x.l}).concat([1]));
   var ws=weekStats(), ratio=ws.chronic>0?ws.load/ws.chronic:null;
-  var h='<h2>훈련·통증 기록</h2><p class="lead">하루 한 줄. 훈련 시간, 아이가 느낀 힘든 정도(RPE 0~10), 통증, 수면, 해준 치료를 적습니다. 이 기기에만 저장됩니다.</p>'+
+  var h='<h2>훈련·통증 기록</h2><p class="lead">하루 한 줄. 훈련 시간, 아이가 느낀 힘든 정도(RPE 0~10), 통증, 수면, 해준 치료를 적습니다. '+storeNote()+'</p>'+
   (usingExample?'<div class="notice"><strong>지금 보이는 것은 예시 데이터입니다.</strong> 첫 기록을 추가하면 예시는 사라집니다. <button class="btn sm ghost" type="button" id="clr-ex">예시 지우기</button></div>':'')+
   '<div class="card"><h3>오늘 기록 추가</h3><form class="fields" id="lg" style="margin-top:10px">'+
    '<label class="f">날짜<input id="lg-date" type="date" value="'+t+'"></label>'+
@@ -318,13 +331,13 @@ function renderLog(){
   $("#v-log").innerHTML=h;
   $("#lg").addEventListener("submit",function(ev){ev.preventDefault();
     if(usingExample){logs=[];usingExample=false}
-    logs.push({id:"l"+Date.now(),date:$("#lg-date").value||t,min:+$("#lg-min").value||0,rpe:+$("#lg-rpe").value||0,pain:+$("#lg-pain").value||0,sleep:+$("#lg-sleep").value||0,note:$("#lg-note").value.trim()});
-    save("tsm.logs",logs);toast("기록을 저장했습니다");renderLog();renderToday()});
+    var ne={id:"l"+Date.now(),date:$("#lg-date").value||t,min:+$("#lg-min").value||0,rpe:+$("#lg-rpe").value||0,pain:+$("#lg-pain").value||0,sleep:+$("#lg-sleep").value||0,note:$("#lg-note").value.trim()};
+    logs.push(ne);save("tsm.logs",logs);pushLog(ne);toast("기록을 저장했습니다");renderLog();renderToday()});
   $("#lg-copy").addEventListener("click",function(){
     var txt="날짜\t분\tRPE\t통증\t수면\t메모\n"+list.map(function(e){return [e.date,e.min,e.rpe,e.pain,e.sleep,e.note||""].join("\t")}).join("\n");
     try{navigator.clipboard.writeText(txt).then(function(){toast("복사했습니다. 메모나 시트에 붙여넣으세요")},function(){toast("복사가 막혔습니다. 목록을 직접 선택해 복사하세요")})}catch(e){toast("복사가 막혔습니다. 목록을 직접 선택해 복사하세요")}});
   var ce=$("#clr-ex"); if(ce) ce.addEventListener("click",function(){logs=[];usingExample=false;save("tsm.logs",logs);renderLog();renderToday()});
-  $$("[data-del]").forEach(function(b){b.addEventListener("click",function(){ if(usingExample){logs=logs.filter(function(e){return e.id!=b.dataset.del})}else{logs=logs.filter(function(e){return e.id!=b.dataset.del});save("tsm.logs",logs)} renderLog();renderToday()})});
+  $$("[data-del]").forEach(function(b){b.addEventListener("click",function(){ if(usingExample){logs=logs.filter(function(e){return e.id!=b.dataset.del})}else{logs=logs.filter(function(e){return e.id!=b.dataset.del});save("tsm.logs",logs);delLog(b.dataset.del)} renderLog();renderToday()})});
 }
 
 /* ---------- EVIDENCE ---------- */
@@ -338,6 +351,61 @@ function renderEv(){
   draw(); $("#eq").addEventListener("input",function(e){evQ=e.target.value;draw()});
 }
 
+
+/* ---------- sync: 계정에 저장해 기기 간 동기화 (지원되지 않는 환경에서는 이 기기에만 저장) ---------- */
+var sync={col:null,ready:false,pend:{},pdel:{},defer:false};
+function storeNote(){return sync.col?"기록은 내 Claude 계정에 비공개로 저장되어 휴대폰과 컴퓨터에서 같은 내용이 보입니다.":"입력한 내용은 이 기기 브라우저에 저장됩니다."}
+function setSync(t,c){var el=$("#sync");el.textContent=t;el.className="sync"+(c?" "+c:"")}
+function wfail(){setSync("저장 실패 · 이 기기에만","warn");toast("계정에 저장하지 못했습니다. 이 기기에는 남아 있습니다")}
+function pushDoc(id,data){if(!sync.col)return;try{sync.col.doc(id).set(data).catch(wfail)}catch(e){wfail()}}
+function pushLog(e){if(!sync.col)return;sync.pend[e.id]=e;pushDoc(e.id,{kind:"log",date:e.date,min:e.min,rpe:e.rpe,pain:e.pain,sleep:e.sleep,note:e.note||""})}
+function delLog(id){if(!sync.col)return;delete sync.pend[id];sync.pdel[id]=1;try{sync.col.doc(id).delete().catch(wfail)}catch(e){wfail()}}
+function editing(){var a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!="search"}
+function refresh(){if(editing()){sync.defer=true;return}sync.defer=false;who();renderToday();renderLog()}
+document.addEventListener("focusout",function(){if(sync.defer)setTimeout(function(){if(sync.defer)refresh()},50)});
+function str(v,n){return typeof v=="string"?v.slice(0,n||200):""}
+function num(v){v=+v;return isFinite(v)?v:0}
+function byId(a,b){return a.id<b.id?-1:1}
+function onSnap(snap){
+  if(snap.metadata&&snap.metadata.fromCache)return;
+  var rl={},rp=null,rload=null;
+  snap.docs.forEach(function(d){var x=d.data();if(!x)return;
+    if(x.kind=="log")rl[d.id]={id:d.id,date:/^\d{4}-\d\d-\d\d$/.test(x.date)?x.date:today(),min:num(x.min),rpe:num(x.rpe),pain:num(x.pain),sleep:num(x.sleep),note:str(x.note,2000)};
+    else if(d.id=="profile")rp=x; else if(d.id=="load")rload=x});
+  if(!sync.ready){sync.ready=true;clearTimeout(sync.timer);
+    if(!load("tsm.migrated",false)){
+      if(!usingExample)(logs||[]).forEach(function(e){if(!rl[e.id])pushLog(e)});
+      if(!rp&&load("tsm.profile",null))pushDoc("profile",{kind:"profile",name:profile.name,birth:profile.birth,hand:profile.hand,bh:profile.bh});
+      if(!rload&&load("tsm.load",null))pushDoc("load",Object.assign({kind:"load"},loadIn));
+      save("tsm.migrated",true);
+    }
+  }
+  Object.keys(sync.pend).forEach(function(id){if(rl[id])delete sync.pend[id];else rl[id]=sync.pend[id]});
+  Object.keys(sync.pdel).forEach(function(id){if(rl[id])delete rl[id];else delete sync.pdel[id]});
+  var merged=Object.keys(rl).map(function(k){return rl[k]}), changed=false;
+  if(merged.length||!usingExample){
+    if(JSON.stringify(merged.slice().sort(byId))!=JSON.stringify((usingExample?[]:logs).slice().sort(byId))){logs=merged;usingExample=false;save("tsm.logs",logs);changed=true}
+  }
+  if(rp){var np={name:str(rp.name,60),birth:/^\d{4}-\d\d$/.test(rp.birth)?rp.birth:"",hand:rp.hand=="L"?"L":"R",bh:rp.bh=="1"?"1":"2"};if(JSON.stringify(np)!=JSON.stringify(profile)){profile=np;save("tsm.profile",profile);changed=true}}
+  if(rload){var nl={};["org","other","free","rest","sleep","months"].forEach(function(k){nl[k]=num(rload[k])});if(JSON.stringify(nl)!=JSON.stringify(loadIn)){loadIn=nl;save("tsm.load",loadIn);changed=true}}
+  setSync("동기화됨","on");
+  if(changed)refresh();
+}
+function startSync(){
+  if(!window.claude||typeof window.claude.use!="function")return;
+  setSync("연결 중…");
+  Promise.all([window.claude.use("db"),window.claude.use("user")]).then(function(r){
+    var db=r[0],user=r[1]; if(!db||!user){setSync("이 기기에 저장");return}
+    return user.id().then(function(uid){
+      if(!uid){setSync("이 기기에 저장");return}
+      sync.col=db.collection("data/users/"+uid);
+      sync.timer=setTimeout(function(){if(!sync.ready)setSync("연결 지연 · 이 기기 사본","warn")},10000);
+      sync.col.onSnapshot(onSnap,function(){clearTimeout(sync.timer);sync.col=null;setSync("동기화 끊김 · 이 기기에만","warn");refresh()});
+      refresh();
+    });
+  }).catch(function(){setSync("이 기기에 저장")});
+}
+
 /* ---------- router ---------- */
 function route(){
   var h=(location.hash||"#today").slice(1), target=null;
@@ -348,8 +416,9 @@ function route(){
   if(target){var el=document.getElementById(target);if(el)el.scrollIntoView({block:"center"})}else window.scrollTo(0,0);
 }
 if(logs===null||(!logs.length&&!load("tsm.logs",null))){logs=exampleLogs();usingExample=true}
-who();renderToday();renderSituations();renderAcu();renderPrev();renderTour();renderLog();renderEv();route();
+who();renderToday();renderSituations();renderAcu();renderPrev();renderTour();renderStandby();renderLog();renderEv();route();
 window.addEventListener("hashchange",route);
+startSync();
 })();
 </script>
 </body>
